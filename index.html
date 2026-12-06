@@ -743,5 +743,14 @@
         });
       })();
     </script>
-  </body>
+  <script>
+(function(){
+  document.querySelectorAll('img[data-b64]').forEach(function(img){
+    fetch(img.getAttribute('data-b64')).then(function(r){ return r.text(); }).then(function(b64){
+      img.src = 'data:image/webp;base64,' + b64.trim();
+    });
+  });
+})();
+</script>
+</body>
 </html>
